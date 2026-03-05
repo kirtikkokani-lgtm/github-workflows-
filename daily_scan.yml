@@ -1,0 +1,22 @@
+name: Oracle-X Auto Scanner
+on:
+  schedule:
+    - cron: '*/30 3-10 * * 1-5' # सोमवार ते शुक्रवार, भारतीय वेळेनुसार दर ३० मिनिटांनी
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Scanner
+        run: python oracle_app.py --mode automation
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
